@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="FARK OS Telegram Bot Manager">
+  <title>FARK OS | Telegram Bot Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">F</div><div><b>FARK OS</b><small>BOT MANAGER</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="overview"><span>◫</span> نمای کلی</button>
+    <button class="nav" data-view="bots"><span>⌘</span> مدیریت ربات‌ها</button>
+    <button class="nav" data-view="files"><span>▤</span> فایل‌ها</button>
+    <button class="nav" data-view="logs"><span>▥</span> گزارش اجرا</button>
+    <div class="side-label">SYSTEM</div>
+    <button class="nav" data-view="connection"><span>⌁</span> اتصال Termux</button>
+    <div class="sidebar-bottom">
+      <div class="bridge-mini"><i id="sideDot"></i><div><b id="sideStatus">Bridge آفلاین</b><small>LOCAL RUNTIME</small></div></div>
+      <div class="version">FARK OS <span>v1.0.0</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn">☰</button>
+      <div><div class="eyebrow">TELEGRAM AUTOMATION CENTER</div><h1 id="pageTitle">نمای کلی</h1></div>
+      <div class="top-actions"><span class="live-pill"><i id="topDot"></i><span id="topStatus">در انتظار اتصال</span></span><button class="icon-btn" id="refreshBtn" title="بروزرسانی">↻</button></div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="hero">
+        <div><div class="hero-kicker">YOUR LOCAL BOT INFRASTRUCTURE</div><h2>مدیریت هوشمند،<br><em>اجرای مستقل.</em></h2><p>ربات‌ها روی Termux اجرا می‌شوند؛ پنل فقط مرکز کنترل آن‌هاست.</p><button class="primary" data-goto="bots">مدیریت ربات‌ها <span>←</span></button></div>
+        <div class="hero-orbit"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit-core"><b>F</b><small>OS</small></div><div class="orbit-node n1">PY</div><div class="orbit-node n2">TG</div><div class="orbit-node n3">◎</div></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>کل ربات‌ها</span><span class="stat-icon">⌘</span></div><strong id="statTotal">—</strong><small>در پوشه اختصاصی</small></article>
+        <article class="stat-card"><div class="stat-top"><span>در حال اجرا</span><span class="stat-icon green">●</span></div><strong id="statRunning">—</strong><small>پردازش فعال</small></article>
+        <article class="stat-card"><div class="stat-top"><span>متوقف‌شده</span><span class="stat-icon amber">Ⅱ</span></div><strong id="statStopped">—</strong><small>آماده اجرا</small></article>
+        <article class="stat-card"><div class="stat-top"><span>وضعیت Bridge</span><span class="stat-icon blue">⌁</span></div><strong class="status-word" id="statBridge">آفلاین</strong><small id="bridgeHint">اتصال محلی برقرار نیست</small></article>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow">QUICK ACCESS</div><h3>دسترسی سریع</h3></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-goto="bots"><span class="quick-symbol">▶</span><b>اجرای ربات</b><small>راه‌اندازی پردازش پایتون</small><span class="quick-arrow">↗</span></button>
+        <button class="quick-card" data-goto="files"><span class="quick-symbol">＋</span><b>افزودن فایل</b><small>افزودن اسکریپت به فضای اختصاصی</small><span class="quick-arrow">↗</span></button>
+        <button class="quick-card" data-goto="logs"><span class="quick-symbol">⌁</span><b>مشاهده گزارش‌ها</b><small>بررسی خروجی و خطاهای ربات</small><span class="quick-arrow">↗</span></button>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow">PROCESS MONITOR</div><h3>آخرین وضعیت ربات‌ها</h3></div><button class="text-btn" data-goto="bots">مشاهده همه ←</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ربات</th><th>وضعیت</th><th>شناسه پردازش</th><th>عملیات</th></tr></thead><tbody id="overviewBots"><tr><td colspan="4" class="empty">برای مشاهده ربات‌ها، ابتدا Bridge را متصل کنید.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-bots">
+      <div class="page-intro"><div><div class="eyebrow">PROCESS CONTROL</div><h2>مدیریت ربات‌ها</h2><p>هر ربات به‌صورت پردازشی مستقل در Termux اجرا می‌شود.</p></div><button class="primary" data-goto="files">＋ افزودن ربات</button></div>
+      <div class="toolbar"><input id="botSearch" placeholder="جست‌وجوی ربات..." autocomplete="off"><button class="secondary" id="botsRefresh">↻ بروزرسانی</button></div>
+      <div id="botCards" class="bot-grid"><div class="empty-panel">برای بارگذاری ربات‌ها، ابتدا اتصال Termux را برقرار کنید.</div></div>
+    </section>
+
+    <section class="view" id="view-files">
+      <div class="page-intro"><div><div class="eyebrow">DEDICATED FILE SPACE</div><h2>مدیریت فایل‌ها</h2><p>فایل‌ها فقط در پوشه اختصاصی FARK OS نگهداری می‌شوند.</p></div><label class="primary upload-label">＋ افزودن فایل پایتون<input id="fileUpload" type="file" accept=".py,.txt,.json,.md"></label></div>
+      <div class="notice"><b>امنیت فایل‌ها</b><span>فایل‌های اجرایی فقط از پوشه bots اجرا می‌شوند. فایل‌های تنظیمات حساس را داخل کد قرار ندهید؛ از فایل .env محلی استفاده کنید.</span></div>
+      <div class="file-layout"><div class="file-list-panel"><div class="panel-head"><b>فایل‌های فضای اختصاصی</b><button class="text-btn" id="filesRefresh">بروزرسانی</button></div><div id="fileList" class="file-list"><div class="empty">اتصال Bridge لازم است.</div></div></div>
+      <div class="editor-panel"><div class="panel-head"><b id="editorName">ویرایشگر فایل</b><div><button class="secondary small" id="newFileBtn">فایل جدید</button><button class="primary small" id="saveFileBtn">ذخیره</button></div></div><textarea id="codeEditor" spellcheck="false" placeholder="# فایل را انتخاب کنید یا یک فایل جدید بسازید..."></textarea><div class="editor-foot"><span id="editorMessage">فایل‌های Python در پوشه bots قرار می‌گیرند.</span><span>UTF-8</span></div></div></div>
+    </section>
+
+    <section class="view" id="view-logs">
+      <div class="page-intro"><div><div class="eyebrow">RUNTIME OUTPUT</div><h2>گزارش اجرا</h2><p>خروجی استاندارد و خطاهای پردازش‌های مدیریت‌شده.</p></div><button class="secondary" id="logsRefresh">↻ بروزرسانی</button></div>
+      <div class="logs-toolbar"><select id="logBot"><option value="">انتخاب ربات</option></select><button class="secondary" id="clearLogView">پاک‌کردن نمایش</button></div>
+      <pre class="log-console" id="logConsole"><span class="muted">برای مشاهده گزارش، یک ربات انتخاب کنید.</span></pre>
+    </section>
+
+    <section class="view" id="view-connection">
+      <div class="page-intro"><div><div class="eyebrow">LOCAL RUNTIME BRIDGE</div><h2>اتصال Termux</h2><p>سایت GitHub به Bridge محلی گوشی متصل می‌شود.</p></div></div>
+      <div class="connection-layout">
+        <div class="connection-card"><div class="connection-visual"><div class="connection-ring">⌁</div></div><h3 id="connectionTitle">Bridge متصل نیست</h3><p id="connectionDesc">ابتدا اسکریپت Bridge را در Termux اجرا کنید، سپس آدرس و رمز اتصال را وارد کنید.</p>
+          <label>آدرس Bridge</label><input id="bridgeUrl" value="http://127.0.0.1:8765" dir="ltr">
+          <label>رمز اتصال</label><input id="bridgeToken" type="password" placeholder="رمز نمایش‌داده‌شده در Termux" dir="ltr">
+          <button class="primary full" id="connectBtn">اتصال به Termux</button><button class="text-btn full" id="disconnectBtn">قطع اتصال</button>
+          <div class="connection-help">آدرس پیش‌فرض برای مرورگر همان گوشی: <code>http://127.0.0.1:8765</code></div>
+        </div>
+        <div class="steps-card"><div class="eyebrow">SETUP GUIDE</div><h3>راه‌اندازی در سه مرحله</h3><div class="step"><b>01</b><div><strong>دانلود و استخراج پروژه</strong><p>پوشه bridge را به حافظه گوشی منتقل کنید.</p></div></div><div class="step"><b>02</b><div><strong>اجرای Bridge در Termux</strong><p>پایتون را نصب کنید و فایل bridge.py را اجرا کنید.</p></div></div><div class="step"><b>03</b><div><strong>اتصال از سایت</strong><p>رمز اتصال چاپ‌شده در Termux را در این قسمت وارد کنید.</p></div></div><div class="warning"><b>توجه:</b> Bridge را فقط روی گوشی خودتان و با رمز خصوصی استفاده کنید. برای دسترسی از راه دور، پورت آن را روی اینترنت عمومی باز نکنید.</div></div>
+      </div>
+    </section>
+    <footer>FARK OS <span>LOCAL-FIRST TELEGRAM BOT CONTROL</span><span>v1.0.0</span></footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
